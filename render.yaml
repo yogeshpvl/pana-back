@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: pana-south-paws-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python seed_atlas.py && uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
